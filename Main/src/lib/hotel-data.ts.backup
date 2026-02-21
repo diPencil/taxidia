@@ -1,0 +1,351 @@
+import type { HotelCard } from "./types";
+
+export interface HotelRoom {
+  id: string;
+  hotelId: string;
+  name: string;
+  type: "standard" | "deluxe" | "suite" | "presidential";
+  maxOccupancy: number;
+  bedTypes: string[];
+  amenities: string[];
+  images: string[];
+  bookingTypes: RoomBookingType[];
+}
+
+export interface RoomBookingType {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  currency: string;
+  cancellationPolicy: "free" | "partial" | "non-refundable";
+  meals: "none" | "breakfast" | "half-board" | "full-board" | "all-inclusive";
+  paymentTiming: "now" | "later" | "arrival";
+  commission?: number;
+}
+
+export const mockHotels: HotelCard[] = [
+  {
+    id: "hotel-1",
+    name: "Grand Business Hotel",
+    city: "New York",
+    rating: 4.5,
+    reviewsCount: 1247,
+    stars: 5,
+    distanceKm: 2.3,
+    isNearMetro: true,
+    amenities: {
+      hotel: ["WiFi", "Pool", "Spa", "Business Center", "Restaurant", "Fitness Center"],
+      room: ["Air Conditioning", "Mini Bar", "Safe", "TV", "Coffee Machine"]
+    },
+    pricePerNight: 299,
+    currency: "USD",
+    badges: ["Best Seller", "Free Cancellation"],
+    images: [
+      "/luxury-hotel-london.jpg",
+      "/boutique-hotel-london.jpg",
+      "/modern-business-district-skyline.jpg",
+      "/business-analytics-and-charts.jpg"
+    ],
+    favorite: false,
+    description: "Luxurious business hotel in the heart of Manhattan with world-class amenities and exceptional service.",
+    highlights: [
+      "Prime location in Manhattan",
+      "24/7 business center",
+      "Rooftop pool with city views",
+      "Award-winning restaurant"
+    ],
+    hotelAmenities: ["WiFi", "Pool", "Spa", "Business Center", "Restaurant", "Fitness Center", "Concierge", "Valet Parking"],
+    roomAmenities: ["Air Conditioning", "Mini Bar", "Safe", "TV", "Coffee Machine", "Work Desk", "High-Speed WiFi"],
+    services: ["Room Service", "Laundry", "Airport Shuttle", "Tour Desk", "Currency Exchange"],
+    meals: "breakfast",
+    freeCancellation: true,
+    paymentType: "both",
+    rooms: { available: 15, total: 20 },
+    coordinates: { lat: 40.7589, lng: -73.9851 }
+  },
+  {
+    id: "hotel-2",
+    name: "Luxury Resort & Spa",
+    city: "Dubai",
+    rating: 4.8,
+    reviewsCount: 892,
+    stars: 5,
+    distanceKm: 0.5,
+    isNearMetro: false,
+    amenities: {
+      hotel: ["Beach Access", "Spa", "Multiple Restaurants", "Pool", "Kids Club"],
+      room: ["Ocean View", "Balcony", "Mini Bar", "Room Service"]
+    },
+    pricePerNight: 450,
+    currency: "USD",
+    badges: ["Luxury", "Beachfront"],
+    images: [
+      "/dubai-skyline-burj-khalifa.jpg",
+      "/hurghada-red-sea-resort-beach.jpg",
+      "/red-sea-coral-reef-diving.jpg"
+    ],
+    favorite: true,
+    description: "Ultimate luxury resort experience with pristine beaches, world-class spa, and exceptional dining.",
+    highlights: [
+      "Private beach access",
+      "Award-winning spa",
+      "Multiple fine dining restaurants",
+      "Kids club and family activities"
+    ],
+    hotelAmenities: ["Beach Access", "Spa", "Multiple Restaurants", "Pool", "Kids Club", "Concierge", "Valet Parking"],
+    roomAmenities: ["Ocean View", "Balcony", "Mini Bar", "Room Service", "Safe", "TV", "Coffee Machine"],
+    services: ["Room Service", "Laundry", "Airport Shuttle", "Tour Desk", "Spa Services"],
+    meals: "full-board",
+    freeCancellation: true,
+    paymentType: "both",
+    rooms: { available: 8, total: 12 },
+    coordinates: { lat: 25.2048, lng: 55.2708 }
+  },
+  {
+    id: "hotel-3",
+    name: "Boutique Hotel London",
+    city: "London",
+    rating: 4.3,
+    reviewsCount: 634,
+    stars: 4,
+    distanceKm: 1.2,
+    isNearMetro: true,
+    amenities: {
+      hotel: ["Historic Building", "Restaurant", "Bar", "Concierge"],
+      room: ["City View", "Mini Bar", "Coffee Machine", "Free WiFi"]
+    },
+    pricePerNight: 189,
+    currency: "GBP",
+    badges: ["Historic", "Boutique"],
+    images: [
+      "/boutique-hotel-london.jpg",
+      "/apartment-london-thames.jpg"
+    ],
+    favorite: false,
+    description: "Charming boutique hotel in a historic building with modern amenities and personalized service.",
+    highlights: [
+      "Historic Victorian building",
+      "Personalized service",
+      "Central London location",
+      "Traditional afternoon tea"
+    ],
+    hotelAmenities: ["Historic Building", "Restaurant", "Bar", "Concierge", "Free WiFi"],
+    roomAmenities: ["City View", "Mini Bar", "Coffee Machine", "Free WiFi", "Safe", "TV"],
+    services: ["Room Service", "Laundry", "Concierge", "Tour Desk"],
+    meals: "breakfast",
+    freeCancellation: true,
+    paymentType: "both",
+    rooms: { available: 12, total: 15 },
+    coordinates: { lat: 51.5074, lng: -0.1278 }
+  }
+];
+
+export const mockHotelRooms: HotelRoom[] = [
+  {
+    id: "room-1",
+    hotelId: "hotel-1",
+    name: "Standard Room",
+    type: "standard",
+    maxOccupancy: 2,
+    bedTypes: ["King Bed"],
+    amenities: ["City View", "Balcony", "Mini Bar", "Coffee Machine"],
+    images: ["/luxury-hotel-london.jpg", "/boutique-hotel-london.jpg"],
+    bookingTypes: [
+      {
+        id: "booking-1",
+        name: "Free Cancellation",
+        description: "Cancel up to 24 hours before check-in",
+        price: 299,
+        currency: "USD",
+        cancellationPolicy: "free",
+        meals: "breakfast",
+        paymentTiming: "later",
+        commission: 15
+      },
+      {
+        id: "booking-2", 
+        name: "Non-Refundable",
+        description: "Best price, no cancellation",
+        price: 249,
+        currency: "USD",
+        cancellationPolicy: "non-refundable",
+        meals: "none",
+        paymentTiming: "now",
+        commission: 12
+      },
+      {
+        id: "booking-3",
+        name: "All Inclusive",
+        description: "Includes all meals and drinks",
+        price: 399,
+        currency: "USD",
+        cancellationPolicy: "partial",
+        meals: "all-inclusive",
+        paymentTiming: "later",
+        commission: 20
+      }
+    ]
+  },
+  {
+    id: "room-2",
+    hotelId: "hotel-1",
+    name: "Deluxe Suite",
+    type: "suite",
+    maxOccupancy: 4,
+    bedTypes: ["King Bed", "Sofa Bed"],
+    amenities: ["City View", "Separate Living Area", "Mini Bar", "Coffee Machine", "Work Desk"],
+    images: ["/modern-business-district-skyline.jpg", "/business-analytics-and-charts.jpg"],
+    bookingTypes: [
+      {
+        id: "booking-4",
+        name: "Executive Package",
+        description: "Includes breakfast and executive lounge access",
+        price: 499,
+        currency: "USD",
+        cancellationPolicy: "free",
+        meals: "breakfast",
+        paymentTiming: "later",
+        commission: 25
+      }
+    ]
+  },
+  {
+    id: "room-3",
+    hotelId: "hotel-1",
+    name: "Presidential Suite",
+    type: "presidential",
+    maxOccupancy: 6,
+    bedTypes: ["King Bed", "Queen Bed", "Sofa Bed"],
+    amenities: ["City View", "Separate Living Area", "Kitchen", "Mini Bar", "Coffee Machine", "Work Desk", "Private Balcony"],
+    images: ["/luxury-hotel-london.jpg", "/modern-business-district-skyline.jpg"],
+    bookingTypes: [
+      {
+        id: "booking-5",
+        name: "Presidential Experience",
+        description: "All-inclusive with butler service",
+        price: 899,
+        currency: "USD",
+        cancellationPolicy: "free",
+        meals: "all-inclusive",
+        paymentTiming: "later",
+        commission: 35
+      }
+    ]
+  },
+  {
+    id: "room-4",
+    hotelId: "hotel-2",
+    name: "Ocean View Room",
+    type: "deluxe",
+    maxOccupancy: 2,
+    bedTypes: ["King Bed"],
+    amenities: ["Ocean View", "Private Balcony", "Mini Bar", "Coffee Machine"],
+    images: ["/dubai-skyline-burj-khalifa.jpg", "/hurghada-red-sea-resort-beach.jpg"],
+    bookingTypes: [
+      {
+        id: "booking-6",
+        name: "Luxury Experience",
+        description: "Full board with spa access",
+        price: 650,
+        currency: "USD",
+        cancellationPolicy: "free",
+        meals: "full-board",
+        paymentTiming: "later",
+        commission: 32
+      }
+    ]
+  },
+  {
+    id: "room-5",
+    hotelId: "hotel-2",
+    name: "Beachfront Villa",
+    type: "suite",
+    maxOccupancy: 4,
+    bedTypes: ["King Bed", "Twin Beds"],
+    amenities: ["Beach View", "Private Pool", "Kitchen", "Mini Bar", "Coffee Machine", "Outdoor Shower"],
+    images: ["/hurghada-red-sea-resort-beach.jpg", "/red-sea-coral-reef-diving.jpg"],
+    bookingTypes: [
+      {
+        id: "booking-7",
+        name: "Ultimate Luxury",
+        description: "All-inclusive with private chef",
+        price: 1299,
+        currency: "USD",
+        cancellationPolicy: "free",
+        meals: "all-inclusive",
+        paymentTiming: "later",
+        commission: 40
+      }
+    ]
+  },
+  {
+    id: "room-6",
+    hotelId: "hotel-3",
+    name: "Classic Room",
+    type: "standard",
+    maxOccupancy: 2,
+    bedTypes: ["Queen Bed"],
+    amenities: ["City View", "Mini Bar", "Coffee Machine"],
+    images: ["/boutique-hotel-london.jpg", "/apartment-london-thames.jpg"],
+    bookingTypes: [
+      {
+        id: "booking-8",
+        name: "Standard Rate",
+        description: "Basic room with breakfast",
+        price: 199,
+        currency: "GBP",
+        cancellationPolicy: "free",
+        meals: "breakfast",
+        paymentTiming: "later",
+        commission: 10
+      }
+    ]
+  },
+  {
+    id: "room-7",
+    hotelId: "hotel-3",
+    name: "Deluxe Room",
+    type: "deluxe",
+    maxOccupancy: 3,
+    bedTypes: ["King Bed", "Sofa Bed"],
+    amenities: ["City View", "Balcony", "Mini Bar", "Coffee Machine", "Work Desk"],
+    images: ["/boutique-hotel-london.jpg", "/modern-business-district-skyline.jpg"],
+    bookingTypes: [
+      {
+        id: "booking-9",
+        name: "Deluxe Package",
+        description: "Includes breakfast and welcome drink",
+        price: 299,
+        currency: "GBP",
+        cancellationPolicy: "free",
+        meals: "breakfast",
+        paymentTiming: "later",
+        commission: 15
+      }
+    ]
+  }
+];
+
+// Utility functions
+export function getHotelById(id: string): HotelCard | undefined {
+  return mockHotels.find(hotel => hotel.id === id);
+}
+
+export function getRoomsByHotelId(hotelId: string): HotelRoom[] {
+  return mockHotelRooms.filter(room => room.hotelId === hotelId);
+}
+
+export function getRoomById(roomId: string): HotelRoom | undefined {
+  return mockHotelRooms.find(room => room.id === roomId);
+}
+
+export function getBookingTypeById(bookingTypeId: string): RoomBookingType | undefined {
+  for (const room of mockHotelRooms) {
+    const bookingType = room.bookingTypes.find(bt => bt.id === bookingTypeId);
+    if (bookingType) return bookingType;
+  }
+  return undefined;
+}
+
+
